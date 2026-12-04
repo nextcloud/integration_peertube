@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace OCA\Peertube\Tests\Controller;
 
 use OCA\Peertube\AppInfo\Application;
+use OCA\Peertube\AuditLog\AuditLogger;
 use OCA\Peertube\Controller\ConfigController;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Services\IAppConfig;
@@ -29,7 +30,7 @@ class ConfigControllerTest extends TestCase {
 		// the untyped methods read and write with lazy: false whatever the stored flag
 		$this->appConfig->expects($this->never())->method('getAppValue');
 		$this->appConfig->expects($this->never())->method('setAppValue');
-		$this->controller = new ConfigController(Application::APP_ID, $this->createMock(IRequest::class), $this->appConfig, 'alice');
+		$this->controller = new ConfigController(Application::APP_ID, $this->createMock(IRequest::class), $this->appConfig, $this->createMock(AuditLogger::class), 'alice');
 	}
 
 	public function testSetAdminConfigSavesTheAdminFormPayloadNonLazily(): void {
