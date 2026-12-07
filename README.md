@@ -22,7 +22,7 @@ in the "Connected accounts" **personal** settings section.
 
 ### Audit log
 
-When the **admin_audit** app is enabled, the app writes these actions to the audit log. This version supports Nextcloud 33 to 35, where the entry has only the message. From Nextcloud 36, the operation below is in the `data.operation` field of the entry.
+When the **admin_audit** app is enabled, the app writes these actions to the audit log. On Nextcloud 36 and later, the operation is in the `data.operation` field of the entry.
 
 | Operation | Written when |
 |---|---|
