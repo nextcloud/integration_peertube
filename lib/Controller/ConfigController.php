@@ -7,6 +7,8 @@
 
 namespace OCA\Peertube\Controller;
 
+use OCA\Peertube\AuditLog\AuditLogger;
+use OCA\Peertube\AuditLog\Operation;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\DataResponse;
@@ -20,6 +22,7 @@ class ConfigController extends Controller {
 		string $appName,
 		IRequest $request,
 		private IAppConfig $appConfig,
+		private AuditLogger $auditLogger,
 		private ?string $userId,
 	) {
 		parent::__construct($appName, $request);
@@ -56,8 +59,15 @@ class ConfigController extends Controller {
 		}
 		try {
 			foreach ($values as $key => $value) {
+				$changed = $this->appConfig->getAppValueString($key, '', lazy: false) !== $value;
 				// not lazy: the instance list is read on every page, see PeertubeAPIService::getPeertubeInstances()
 				$this->appConfig->setAppValueString($key, $value, lazy: false);
+				if ($changed) {
+					$this->auditLogger->log(Operation::AdminConfigUpdated, 'PeerTube admin setting %s was changed to %s', [
+						'config_key' => $key,
+						'config_value' => $value,
+					]);
+				}
 			}
 		} catch (\Exception $e) {
 			return new DataResponse(['error' => $e->getMessage()], 500);

@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Write changes of the instance list to the admin audit log
+
 ### Removed
 
 - Nextcloud 32 and PHP 8.1 support

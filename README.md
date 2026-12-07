@@ -20,6 +20,14 @@ There is a "Connected accounts" **admin** settings section to manage your suppor
 Users can toggle the Peertube unified search provider and the link previews
 in the "Connected accounts" **personal** settings section.
 
+### Audit log
+
+When the **admin_audit** app is enabled, the app writes these actions to the audit log. This version supports Nextcloud 33 to 35, where the entry has only the message. From Nextcloud 36, the operation below is in the `data.operation` field of the entry.
+
+| Operation | Written when |
+|---|---|
+| `integration_peertube.admin_config.updated` | An admin changed the instance list in the "Connected accounts" admin section. The new list is written. |
+
 ## 🛠️ State of maintenance
 
 While there are some things that could be done to further improve this app, the app is currently maintained with **limited effort**. This means:
