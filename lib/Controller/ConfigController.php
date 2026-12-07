@@ -11,6 +11,7 @@ use OCA\Peertube\AuditLog\AuditLogger;
 use OCA\Peertube\AuditLog\Operation;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\IRequest;
@@ -29,12 +30,11 @@ class ConfigController extends Controller {
 	}
 
 	/**
-	 * @NoAdminRequired
-	 *
 	 * @param array $values
 	 * @return DataResponse
 	 * @throws PreConditionNotMetException
 	 */
+	#[NoAdminRequired]
 	public function setConfig(array $values): DataResponse {
 		if (!$this->isAllowed($values, ['search_enabled', 'link_preview_enabled'])) {
 			return new DataResponse([], Http::STATUS_BAD_REQUEST);

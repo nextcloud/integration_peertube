@@ -13,6 +13,7 @@ use OCA\Peertube\AppInfo\Application;
 use OCA\Peertube\AuditLog\AuditLogger;
 use OCA\Peertube\Controller\ConfigController;
 use OCP\AppFramework\Http;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\IRequest;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -105,5 +106,20 @@ class ConfigControllerTest extends TestCase {
 		$response = $this->controller->setConfig($values);
 
 		$this->assertSame(Http::STATUS_BAD_REQUEST, $response->getStatus());
+	}
+
+	public function testConfigRoutesDeclareTheirAccessRulesWithAttributesOnly(): void {
+		// the personal settings save through setConfig, which is open to users who are not admins;
+		// the admin settings save through setAdminConfig, which is not
+		$attributes = static fn (string $method): array => array_map(
+			static fn (\ReflectionAttribute $attribute): string => $attribute->getName(),
+			(new \ReflectionMethod(ConfigController::class, $method))->getAttributes(),
+		);
+		$this->assertSame([NoAdminRequired::class], $attributes('setConfig'));
+		$this->assertSame([], $attributes('setAdminConfig'));
+		// a docblock annotation such as @NoAdminRequired would add a rule next to the attributes
+		foreach (['setConfig', 'setAdminConfig'] as $method) {
+			$this->assertDoesNotMatchRegularExpression('/^\s*\*\s*@[A-Z]/m', (string)(new \ReflectionMethod(ConfigController::class, $method))->getDocComment());
+		}
 	}
 }

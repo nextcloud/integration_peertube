@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Added support for Nextcloud 36
 - Write changes of the instance list to the admin audit log
 
+### Changed
+
+- Use an attribute instead of a docblock annotation on the personal settings route
+
 ### Removed
 
 - Nextcloud 32 and PHP 8.1 support
