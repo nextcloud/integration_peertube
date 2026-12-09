@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## 2.2.0 - 2026-12-09
+
 ### Added
 
 - Added support for Nextcloud 36
@@ -17,11 +19,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
-- Use an attribute instead of a docblock annotation on the personal settings route
+- Stop writing debug messages about deprecated annotations to the log
+- Read the instance list without loading the lazy settings of all apps
+- Only accept the fields of the settings forms, as strings, on the admin and personal settings endpoints
+- Update dependencies & translations
 
 ### Removed
 
-- Nextcloud 32 and PHP 8.1 support
+- Nextcloud 32 and 33 support
 
 ## 2.1.2 - 2026-08-18
 
