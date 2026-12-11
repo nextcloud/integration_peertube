@@ -13,6 +13,7 @@ OC.L10N.register(
     "Nextcloud will search and resolve video links for all those instances." : "سوف تقوم نكست كلاود بالبحث و حل عناوين مقاطع الفيديو في كل تلك الخوادم.",
     "Enable searching for PeerTube videos" : "تمكين البحث عن مقاطع فيديو PeerTube",
     "Enable PeerTube video link previews" : "تمكين معاينات روابط مقاطع فيديو PeerTube",
-    "Warning, everything you type in the search bar will be sent to some PeerTube instances." : "تحذير. أي شيء تكتبه في شريط البحث سيتم إرساله إلى خوادم PeerTube."
+    "Warning, everything you type in the search bar will be sent to some PeerTube instances." : "تحذير. أي شيء تكتبه في شريط البحث سيتم إرساله إلى خوادم PeerTube.",
+    "No video reference found" : "لم يتم العثور على مرجع فيديو"
 },
 "nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;");
