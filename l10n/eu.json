@@ -11,6 +11,7 @@
     "Nextcloud will search and resolve video links for all those instances." : "Nextcloud-ek bideo estekak bilatu eta ebatziko ditu kasu guztietarako.",
     "Enable searching for PeerTube videos" : "Gaitu PeerTube bideoak bilatzea",
     "Enable PeerTube video link previews" : "Gaitu PeerTuberen bideoen aurreikuspenak",
-    "Warning, everything you type in the search bar will be sent to some PeerTube instances." : "Abisua: bilaketa-barran idazten duzun guztia PeerTuberen hainbat instantziara bidaliko da."
+    "Warning, everything you type in the search bar will be sent to some PeerTube instances." : "Abisua: bilaketa-barran idazten duzun guztia PeerTuberen hainbat instantziara bidaliko da.",
+    "No video reference found" : "Ez da bideo-erreferentziarik aurkitu"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
