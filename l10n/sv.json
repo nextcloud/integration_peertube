@@ -4,7 +4,7 @@
     "Connected accounts" : "Anslutna konton",
     "PeerTube integration" : "Integrering med PeerTube",
     "Integration of PeerTube decentralized and federated video platform" : "Integrering av den decentraliserade och federerade videoplattformen PeerTube",
-    "PeerTube integration provides a smart picker provider to search for videos\nand a link preview widget for video links." : "PeerTube-integreringen tillhandahåller en leverantör för smartväljaren som söker efter videor och en widget som förhandsvisar videolänkar.",
+    "PeerTube integration provides a smart picker provider to search for videos\nand a link preview widget for video links." : "PeerTube-integreringen tillhandahåller en smartväljarleverantör för videosökning\noch en widget för förhandsvisning av videolänkar.",
     "PeerTube options saved" : "PeerTube-inställningarna har sparats",
     "Failed to save PeerTube options" : "Det gick inte att spara PeerTube-inställningarna",
     "PeerTube instance list (separated by commas or new lines)" : "Lista över PeerTube-instanser (avgränsade med kommatecken eller radbrytningar)",
